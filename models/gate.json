@@ -1,0 +1,14 @@
+{
+  "threshold": 0.45,
+  "selected_on": "val",
+  "rule": "highest accuracy_on_covered among thresholds with coverage >= 0.60; ties broken toward higher coverage",
+  "min_coverage": 0.6,
+  "val_coverage": 0.736,
+  "val_accuracy_on_covered": 0.8435,
+  "val_macro_f1_on_covered": 0.83,
+  "labels": [
+    "doorstep",
+    "escalate",
+    "workshop"
+  ]
+}

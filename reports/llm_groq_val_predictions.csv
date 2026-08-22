@@ -1,0 +1,26 @@
+row_index,CMPLID,true_label,predicted_label,confidence,reasoning,ok,error,prompt_tokens,output_tokens
+0,1173447,doorstep,escalate,0.72,"The issue involves the power‑adjustable front seat moving unexpectedly, which is an electrical/actuator fault in a safety‑critical occupant restraint area; the system is ambiguous and safety‑critical, so per policy it must be escalated.",True,,1415,538
+1,1190458,escalate,doorstep,0.92,Identified the infotainment/connectivity unit (central cluster Bluetooth display) as the failed system; per policy infotainment is a Doorstep‑routable component.,True,,1490,198
+2,1211905,escalate,workshop,0.9,"Identified the HVAC/air‑conditioning system as the failed component; AC cooling issues require lift/diagnostic work and fall under the Engine and engine cooling category, which is routed to workshop.",True,,1331,287
+3,1213583,doorstep,escalate,0.7,Identified the seat cooling (electrical) system malfunction; electrical faults are listed as ESCALATE due to ambiguity.,True,,1349,370
+4,1266905,workshop,workshop,0.92,"Identified suspension/traction control damage (bent spindle, wheel crack, stability control lights) which requires a lift and bay; falls under WORKSHOP category.",True,,1381,379
+5,1271728,escalate,workshop,0.95,"Identified the HVAC/air‑conditioning system (condenser leak) which falls under engine cooling, requiring a lift and specialist tools, thus routed to workshop.",True,,1225,209
+6,1286972,doorstep,escalate,0.9,"The issue is a driver side mirror, which falls under the 'visibility other than wipers' category that requires human review per the ESCALATE rule.",True,,1211,180
+7,1288020,doorstep,escalate,0.7,Identified as an electrical system fault (brake light fuse/lighting circuit) which is ambiguous between simple fuse replacement and deeper wiring issues; per policy such electrical faults require escalation.,True,,1254,355
+8,1294685,workshop,escalate,0.9,"The complaint concerns off‑gassing and toxic smell from interior plastics, which does not map to a specific serviceable system and is ambiguous; per policy such vague interior air‑quality issues must be escalated for human review.",True,,1428,353
+9,1318488,workshop,workshop,0.92,Identified the wheel/rim rating issue (wheel system) which falls under workshop tasks per policy; not a simple doorstep job.,True,,1231,193
+10,1333505,workshop,workshop,0.95,"The narrative describes a deployed driver-side airbag after a collision, which falls under the airbag system that requires workshop handling.",True,,1273,653
+11,1339934,workshop,workshop,0.95,"The issue is improper wheel alignment, which falls under steering/suspension and requires a lift and alignment rig, so it must be routed to the workshop.",True,,1652,184
+12,1373852,workshop,workshop,0.95,"The complaint is about brake failure (service brakes/ABS) which requires a lift and specialist work, so it falls under the workshop category.",True,,1262,113
+13,1377644,workshop,workshop,0.9,"Identified the rear wheel bearing/hub as the failing system from the grinding noise while turning; wheel bearings require a lift and bay, so routed to workshop.",True,,1245,222
+14,1383149,workshop,workshop,0.92,"Identified vehicle speed control (unintended acceleration) and steering system failure, both requiring lift, alignment rig and specialist work, which fall under the WORKSHOP category.",True,,1562,207
+15,1387263,doorstep,doorstep,0.95,"Identified the seat recliner adjuster as the failed component; seat adjusters are listed under Doorstep (interior bolt‑on work), so the job can be handled by a mobile technician.",True,,1232,236
+16,1390161,doorstep,doorstep,0.95,Identified the exterior lighting system (headlights) as the failed component; exterior lighting is a Doorstep‑eligible job.,True,,1284,144
+17,1401164,workshop,doorstep,0.95,"Identified the tyre sidewall bulge as a tyre issue; tyres (punctures/replacements) are handled by mobile technicians, so Doorstep applies.",True,,1275,148
+18,1408067,escalate,workshop,0.95,"Identified the radiator fan as part of the engine cooling system, which requires a lift and bay, so it falls under the workshop category.",True,,1188,168
+19,1410845,doorstep,doorstep,0.95,Identified the tyre system (front passenger tire blowout); tyre puncture/replacement is a Doorstep job per policy.,True,,1223,230
+20,1433048,workshop,workshop,0.9,"Identified the suspension system (geometry/design) as the root cause; suspension work requires a lift and bay, so per policy it routes to workshop.",True,,1487,232
+21,1434026,workshop,escalate,0.96,"The complaint involves airbag deployment after a crash, which is an air bag system—listed under ESCALATE due to safety-critical nature.",True,,1265,157
+22,1441890,doorstep,doorstep,0.96,"Identified the seat and armrest wear as a Seats issue, which is listed under Doorstep‑eligible interior bolt‑on work.",True,,1211,175
+23,1442583,workshop,escalate,0.9,"The loss of control could involve steering, suspension, brakes, or electronic stability systems, making the exact failed system ambiguous; per policy such uncertainty requires escalation.",True,,1260,237
+24,1452432,workshop,workshop,0.9,Identified the fuel system (gas tank pressure switch) as the failing component; fuel system repairs require a workshop with lift and safety precautions.,True,,1688,214

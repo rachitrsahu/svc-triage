@@ -1,0 +1,105 @@
+{
+  "seed": 42,
+  "eval_split": "val",
+  "n_train": 1051,
+  "n_val": 356,
+  "n_test_sealed": 358,
+  "results": {
+    "majority_class": {
+      "accuracy": 0.382,
+      "macro_f1": 0.1843,
+      "per_class": {
+        "doorstep": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 146.0
+        },
+        "escalate": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 74.0
+        },
+        "workshop": {
+          "precision": 0.382,
+          "recall": 1.0,
+          "f1-score": 0.5528,
+          "support": 136.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "doorstep",
+          "escalate",
+          "workshop"
+        ],
+        "rows_true_cols_pred": [
+          [
+            0,
+            0,
+            146
+          ],
+          [
+            0,
+            0,
+            74
+          ],
+          [
+            0,
+            0,
+            136
+          ]
+        ]
+      }
+    },
+    "tfidf_logreg": {
+      "accuracy": 0.7556,
+      "macro_f1": 0.7399,
+      "per_class": {
+        "doorstep": {
+          "precision": 0.7485,
+          "recall": 0.8356,
+          "f1-score": 0.7896,
+          "support": 146.0
+        },
+        "escalate": {
+          "precision": 0.7015,
+          "recall": 0.6351,
+          "f1-score": 0.6667,
+          "support": 74.0
+        },
+        "workshop": {
+          "precision": 0.7937,
+          "recall": 0.7353,
+          "f1-score": 0.7634,
+          "support": 136.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "doorstep",
+          "escalate",
+          "workshop"
+        ],
+        "rows_true_cols_pred": [
+          [
+            122,
+            10,
+            14
+          ],
+          [
+            15,
+            47,
+            12
+          ],
+          [
+            26,
+            10,
+            100
+          ]
+        ]
+      }
+    }
+  }
+}

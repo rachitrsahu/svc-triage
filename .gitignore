@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+.env.*
+*.key
+
+# Data (large / regenerable)
+data/raw/
+data/interim/
+*.zip
+
+# Model artefacts (regenerable in seconds by: python src/baseline.py)
+# The model card and the gate threshold are small, human-readable and part of
+# the record, so they are tracked.
+models/*.joblib
+
+# Caches & artifacts
+.cache/
+.pytest_cache/
+.mypy_cache/
+outputs/
+*.log
+
+# ...except the experiment run transcripts, which the README cites as the
+# evidence for the quota-limited partial LLM evaluation. A truncated run that is
+# labelled truncated is a result; one whose log is ignored is not auditable.
+!reports/*.log
+
+# OS
+.DS_Store

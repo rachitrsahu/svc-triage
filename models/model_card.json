@@ -1,0 +1,36 @@
+{
+  "model": "tfidf_logreg",
+  "artefact": "tfidf_logreg.joblib",
+  "trained_at_utc": "2026-08-22T14:20:27Z",
+  "seed": 42,
+  "labels": [
+    "doorstep",
+    "escalate",
+    "workshop"
+  ],
+  "text_column": "narrative_clean",
+  "label_column": "triage_label",
+  "n_train": 1051,
+  "n_val": 356,
+  "n_test_sealed": 358,
+  "train_label_counts": {
+    "workshop": 416,
+    "doorstep": 410,
+    "escalate": 225
+  },
+  "corpus": {
+    "path": "data/processed/corpus_clean.parquet",
+    "sha256": "79bf7e20de8b03c3fef8e57542f741c689bead27a8e633f6703d4607437e606c",
+    "n_rows": 1765
+  },
+  "versions": {
+    "python": "3.14.5",
+    "scikit_learn": "1.8.0",
+    "pandas": "3.0.3",
+    "joblib": "1.5.3"
+  },
+  "val_metrics": {
+    "accuracy": 0.7556,
+    "macro_f1": 0.7399
+  }
+}

@@ -1,0 +1,10 @@
+# svc-triage - core pipeline. No API keys, no network access required.
+# Everything in train -> save -> evaluate -> predict runs on these alone.
+pandas>=2.0
+pyarrow>=14.0
+scikit-learn>=1.3
+joblib>=1.3
+numpy>=1.24
+
+# tests
+pytest>=7.4

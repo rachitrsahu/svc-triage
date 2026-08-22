@@ -1,0 +1,10 @@
+# svc-triage - optional LLM comparison experiments only.
+#
+# Needed by src/llm_gemini.py and src/llm_groq.py, which additionally require
+# GEMINI_API_KEY / GROQ_API_KEY. The core pipeline in requirements.txt does not
+# import either package, so the project is fully runnable without this file.
+#
+#   pip install -r requirements-llm.txt
+-r requirements.txt
+google-genai>=1.0.0
+groq>=0.11.0

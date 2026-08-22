@@ -1,0 +1,50 @@
+model openai/gpt-oss-120b | prompt v1 | split val | rows 356
+cache .cache/groq
+
+  10/356  api=0  cache_hit=10  elapsed=0s
+  20/356  api=0  cache_hit=20  elapsed=0s
+  30/356  api=5  cache_hit=25  elapsed=86s
+  40/356  api=15  cache_hit=25  elapsed=295s
+  50/356  api=25  cache_hit=25  elapsed=505s
+  60/356  api=35  cache_hit=25  elapsed=717s
+  70/356  api=45  cache_hit=25  elapsed=931s
+  80/356  api=55  cache_hit=25  elapsed=1143s
+  90/356  api=65  cache_hit=25  elapsed=1354s
+  100/356  api=75  cache_hit=25  elapsed=1564s
+  110/356  api=85  cache_hit=25  elapsed=1777s
+  120/356  api=95  cache_hit=25  elapsed=1987s
+  130/356  api=105  cache_hit=25  elapsed=2199s
+  140/356  api=115  cache_hit=25  elapsed=2415s
+  150/356  api=125  cache_hit=25  elapsed=2625s
+
+[row 159] API error (1/5): APIConnectionError: Connection error.
+  160/356  api=136  cache_hit=25  elapsed=2862s
+  170/356  api=146  cache_hit=25  elapsed=3093s
+
+[row 176] API error (1/5): RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m05ynfsdeams2fqbhtmfb23s` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198876, Requested 1346. Please try again in 1m35.904s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'r
+
+[row 177] API error (2/5): RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m05ynfsdeams2fqbhtmfb23s` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198829, Requested 1365. Please try again in 1m23.808s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'r
+
+[row 178] API error (3/5): RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m05ynfsdeams2fqbhtmfb23s` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198783, Requested 1439. Please try again in 1m35.904s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'r
+
+[row 179] API error (4/5): RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m05ynfsdeams2fqbhtmfb23s` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198736, Requested 1432. Please try again in 1m12.576s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'r
+
+[row 180] API error (5/5): RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m05ynfsdeams2fqbhtmfb23s` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198689, Requested 1661. Please try again in 2m31.2s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rat
+
+Stopping: too many consecutive API failures. Nothing further was requested, so no quota was wasted.
+Cached rows are kept; rerun to resume where this left off.
+
+==============================================================
+rows written        175 / 356
+api calls           156
+cache hits/misses   25 / 156
+labels in space     175 / 175
+tokens (this run)   in 216205  out 19716
+elapsed             3315s
+written             reports/llm_groq_val_low_predictions.csv
+==============================================================
+
+next:  python src/eval_llm.py \
+         --preds reports/llm_groq_val_low_predictions.csv \
+         --out reports/llm_groq_val_low.json \
+         --model openai/gpt-oss-120b

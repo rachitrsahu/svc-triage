@@ -1,0 +1,67 @@
+{
+  "system": "llm_gemini",
+  "model": "openai/gpt-oss-120b",
+  "eval_split": "val",
+  "n_rows": 25,
+  "n_scored": 25,
+  "n_off_schema": 0,
+  "accuracy": 0.48,
+  "macro_f1": 0.4127,
+  "per_class": {
+    "doorstep": {
+      "precision": 0.6667,
+      "recall": 0.5,
+      "f1-score": 0.5714,
+      "support": 8.0
+    },
+    "escalate": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "workshop": {
+      "precision": 0.7273,
+      "recall": 0.6154,
+      "f1-score": 0.6667,
+      "support": 13.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "doorstep",
+      "escalate",
+      "workshop"
+    ],
+    "rows_true_cols_pred": [
+      [
+        4,
+        4,
+        0
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        4,
+        8
+      ]
+    ]
+  },
+  "confidence": {
+    "mean": 0.9068,
+    "mean_when_correct": 0.9258,
+    "mean_when_wrong": 0.8892,
+    "min": 0.78,
+    "max": 0.97
+  },
+  "comparison": {
+    "majority_class_macro_f1": 0.1843,
+    "tfidf_logreg_macro_f1": 0.7399,
+    "llm_gemini_macro_f1": 0.4127,
+    "delta_vs_tfidf_logreg": -0.3272
+  }
+}
