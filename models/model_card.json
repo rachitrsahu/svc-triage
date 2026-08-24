@@ -1,7 +1,7 @@
 {
   "model": "tfidf_logreg",
   "artefact": "tfidf_logreg.joblib",
-  "trained_at_utc": "2026-08-22T14:20:27Z",
+  "trained_at_utc": "2026-08-22T17:09:58Z",
   "seed": 42,
   "labels": [
     "doorstep",

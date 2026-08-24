@@ -12,6 +12,31 @@ contains no proprietary data, code, prompts or taxonomy from any employer.
 The system that produces the headline result runs offline with **no API keys and
 no network access**.
 
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3%2B-orange)
+![tests](https://img.shields.io/badge/tests-8%20passing-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+**[▶ Live demo](REPLACE-WITH-STREAMLIT-URL)** · 76.54% accuracy on a held-out
+test set opened once · 8 passing tests · no API keys required
+
+<!-- Replace the line below with a real screenshot once the app is deployed:
+     save it to docs/screenshot.png and the image will render here. -->
+![Demo screenshot](docs/screenshot.png)
+
+## Quickstart
+
+```bash
+git clone https://github.com/REPLACE-ME/vehicle-service-triage.git
+cd vehicle-service-triage
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python3 src/baseline.py                    # train and save (~1.4s)
+python3 src/predict.py --text "MY BRAKE PEDAL GOES TO THE FLOOR"
+python3 -m streamlit run app.py            # the demo, locally
+```
+
 ---
 
 ## 1. Primary system — TF-IDF + Logistic Regression
@@ -141,10 +166,10 @@ Logistic Regression exists so that anything more expensive has to beat it.
 ```bash
 pip install -r requirements.txt
 
-python src/baseline.py                     # train, save model + card, val metrics
-python src/evaluate.py --split val         # score saved model, choose the gate
-python src/predict.py --text "MY BRAKE PEDAL GOES TO THE FLOOR"
-python -m pytest tests/                    # 8 tests
+python3 src/baseline.py                     # train, save model + card, val metrics
+python3 src/evaluate.py --split val         # score saved model, choose the gate
+python3 src/predict.py --text "MY BRAKE PEDAL GOES TO THE FLOOR"
+python3 -m pytest tests/                    # 8 tests
 ```
 
 `src/baseline.py` writes `models/tfidf_logreg.joblib` and
@@ -176,7 +201,38 @@ reason            confidence 0.6435 at or above gate threshold 0.45
 
 ---
 
-## 5. Optional experiments — Gemini and Groq
+## 5. Deployment
+
+The demo is a single Streamlit app, `app.py`, deployed on Streamlit Community
+Cloud straight from this repository. It needs no API keys and makes no external
+calls.
+
+**The model is not committed.** `models/tfidf_logreg.joblib` is in `.gitignore`;
+the app trains the pipeline from `data/processed/corpus_clean.parquet` when the
+container starts — about 1.4 seconds, cached for the life of the process. That
+is a deliberate choice over shipping the binary: a pickle written by one
+scikit-learn version can fail to load under another, and training from the
+committed corpus removes that failure mode while re-proving on every cold start
+that the corpus in this repository reproduces the model.
+
+`app.py` imports `build_pipeline()` from `src/baseline.py`, so the demo and the
+training script cannot drift apart, and it reads the frozen threshold from
+`models/gate.json` rather than recomputing it.
+
+To deploy your own copy: push this repository to GitHub, then at
+[share.streamlit.io](https://share.streamlit.io) choose the repo, branch `main`,
+and main file `app.py`. Dependencies come from `requirements.txt`. Community
+Cloud apps sleep after a period of inactivity and take a few seconds to wake.
+
+Run it locally with:
+
+```bash
+python3 -m streamlit run app.py
+```
+
+---
+
+## 6. Optional experiments — Gemini and Groq
 
 Not part of the system above. Nothing in sections 1–4 imports these modules, and
 the pipeline runs to completion without them.
@@ -218,10 +274,12 @@ than edited after the fact.
 
 ---
 
-## 6. Layout
+## 7. Layout
 
 ```
 svc-triage/
+├── app.py                                Streamlit demo (no API keys)
+├── LICENSE                               MIT
 ├── data/processed/corpus_clean.parquet   1,765 cleaned, split, labelled rows
 ├── models/
 │   ├── tfidf_logreg.joblib               fitted pipeline (regenerable, untracked)
@@ -234,7 +292,7 @@ svc-triage/
 │   ├── llm_*.csv / llm_*.json            optional LLM experiments (partial)
 │   └── groq_full_low.log                 Groq run transcript, incl. quota cutoff
 ├── src/
-│   ├── baseline.py       majority + TF-IDF/LogReg, trains and saves
+│   ├── baseline.py       build_pipeline() + majority baseline, trains and saves
 │   ├── evaluate.py       scores the saved model, sweeps and selects the gate
 │   ├── predict.py        single free-text complaint -> route + decision
 │   ├── llm_prompt.py     routing policy and schema (optional LLM path)
@@ -246,7 +304,7 @@ svc-triage/
 
 ---
 
-## 7. Limitations
+## 8. Limitations
 
 - **The cleaning pipeline is not in this repository.** `corpus_clean.parquet` is
   checked in as a finished artefact; the code that produced it from the raw

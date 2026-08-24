@@ -46,6 +46,31 @@ TEXT_COL, LABEL_COL, SPLIT_COL = "narrative_clean", "triage_label", "split"
 LABELS = ["doorstep", "escalate", "workshop"]
 
 
+def build_pipeline() -> Pipeline:
+    """The challenger model, defined in exactly one place.
+
+    src/baseline.py fits this to produce the tracked artefact; app.py imports it
+    so the deployed demo trains this pipeline rather than a retyped copy that
+    could silently drift from it. Every hyperparameter the model has lives here.
+    """
+    return Pipeline(
+        [
+            ("tfidf", TfidfVectorizer(
+                lowercase=True,
+                sublinear_tf=True,
+                ngram_range=(1, 2),
+                min_df=2,
+                strip_accents="unicode",
+            )),
+            ("clf", LogisticRegression(
+                max_iter=2000,
+                class_weight="balanced",
+                random_state=SEED,
+            )),
+        ]
+    )
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
@@ -69,22 +94,7 @@ def main() -> None:
 
     models = {
         "majority_class": DummyClassifier(strategy="most_frequent"),
-        "tfidf_logreg": Pipeline(
-            [
-                ("tfidf", TfidfVectorizer(
-                    lowercase=True,
-                    sublinear_tf=True,
-                    ngram_range=(1, 2),
-                    min_df=2,
-                    strip_accents="unicode",
-                )),
-                ("clf", LogisticRegression(
-                    max_iter=2000,
-                    class_weight="balanced",
-                    random_state=SEED,
-                )),
-            ]
-        ),
+        "tfidf_logreg": build_pipeline(),
     }
 
     results: dict[str, dict] = {}

@@ -8,3 +8,9 @@ numpy>=1.24
 
 # tests
 pytest>=7.4
+
+# demo app (app.py). Not needed to train, evaluate or predict from the CLI, and
+# not an API dependency - Streamlit requires no key and makes no external calls.
+# It lives here rather than in a separate file because Streamlit Community Cloud
+# reads requirements.txt from the repository root.
+streamlit>=1.30
